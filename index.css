@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-signature: "Great Vibes", cursive;
+
+  --color-brand-paper: #0a0a0c;
+  --color-brand-ink: #fdfdfd;
+  --color-brand-accent: #b4a089;
+  --color-brand-love: #ff758c;
+  --color-brand-apology: #a0a0a0;
+  --color-brand-highlight: #ffbe0b;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-paper text-brand-ink font-sans antialiased overflow-x-hidden selection:bg-brand-love/40;
+    cursor: default;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d1d5db;
+  }
+}
+
+.paper-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.atmospheric-bg {
+  background: radial-gradient(circle at 20% 30%, rgba(255, 117, 140, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 50% 50%, rgba(10, 10, 12, 1) 0%, rgba(20, 20, 30, 1) 100%);
+  position: relative;
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+}
+
+.letter-shadow {
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.03);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.raining-heart {
+  position: fixed;
+  top: -100px;
+  pointer-events: none;
+  z-index: 10;
+  animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: linear-gradient(-45deg, #ffffff, rgba(255, 255, 255, 0));
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px #ffffff);
+  animation: crash 5s linear infinite;
+  opacity: 0;
+}
+
+@keyframes crash {
+  0% { transform: rotate(215deg) translateX(0); opacity: 0; }
+  1% { opacity: 1; }
+  20% { transform: rotate(215deg) translateX(-1000px); opacity: 0; }
+  100% { transform: rotate(215deg) translateX(-1000px); opacity: 0; }
+}
+
+.shooting-star::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+  height: 1px;
+  background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: twinkle var(--duration) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Envelope Styles */
+.envelope-wrapper {
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  background: #fdfaf7;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .envelope {
+    width: 400px;
+    height: 260px;
+  }
+}
+
+.envelope:hover {
+  transform: translateY(-10px) rotateX(5deg);
+}
+
+.envelope .flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fdfaf7;
+  border-radius: 8px 8px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  z-index: 3;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope .front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f7f2ed;
+  clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+  z-index: 4;
+  border-radius: 0 0 8px 8px;
+}
+
+.envelope .letter-preview {
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: white;
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .envelope .letter-preview {
+    padding: 20px;
+  }
+}
+
+.envelope.open .letter-preview {
+  transform: translateY(-80px);
+}
+
+@media (min-width: 768px) {
+  .envelope.open .letter-preview {
+    transform: translateY(-120px);
+  }
+}
+
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  background: #b91c1c;
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .wax-seal {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  pointer-events: none;
+}
